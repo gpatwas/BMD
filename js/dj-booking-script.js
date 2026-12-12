@@ -848,6 +848,46 @@ function updateProgress(step) {
 
     // Update the step indicator text
     stepIndicatorElement.textContent = `Step ${screen} of ${total}`;
+
+    trackBookingStep(step, screen, checked ? checked.value : '');
+}
+
+// ---- Funnel tracking (GA4 only) ----
+// Each screen the customer reaches sends one GA4 "booking_step" event per form attempt,
+// so a GA4 funnel shows where people stop. Closing the form ("Yes, leave") sends "booking_exit".
+const BOOKING_STEP_NAMES = {
+    4: 'guest_count', 5: 'dj_services', 6: 'music', 7: 'languages',
+    8: 'venue_type', 9: 'indoor_outdoor', 10: 'date', 11: 'contact', 12: 'review'
+};
+let bookingStepsSent = new Set();
+let bookingLastStep = null;
+
+function bookingStepName(step) {
+    if (step === 2) return 'event_type';
+    if (step === 3) {
+        const weddingScreen = document.getElementById('wedding-events');
+        return (weddingScreen && weddingScreen.style.display === 'block') ? 'wedding_events' : 'guest_ages';
+    }
+    return BOOKING_STEP_NAMES[step] || ('step_' + step);
+}
+
+function trackBookingStep(step, screen, eventKind) {
+    if (screen < 1) {
+        // Form reset or closed: the next opening counts as a new attempt
+        bookingStepsSent = new Set();
+        bookingLastStep = null;
+        return;
+    }
+    const name = bookingStepName(step);
+    bookingLastStep = { step_number: screen, step_name: name, event_kind: eventKind || '(not set)' };
+    if (bookingStepsSent.has(name) || typeof gtag !== 'function') return;
+    bookingStepsSent.add(name);
+    gtag('event', 'booking_step', Object.assign({ send_to: 'G-2MC0448GKR' }, bookingLastStep));
+}
+
+function trackBookingExit() {
+    if (!bookingLastStep || typeof gtag !== 'function') return;
+    gtag('event', 'booking_exit', Object.assign({ send_to: 'G-2MC0448GKR' }, bookingLastStep));
 }
 
 
@@ -1000,6 +1040,7 @@ function hideConfirmModal() {
 
 // Add event listeners for the confirmation modal
 document.getElementById('quitButton').addEventListener('click', function() {
+    trackBookingExit();
     hideConfirmModal();
     document.getElementById('formModal').style.display = 'none';
     document.body.style.overflow = 'auto';
