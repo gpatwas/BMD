@@ -280,6 +280,7 @@ function nextStep(step) {
                 weddingEvents.style.display = 'none';
                 ageContent.style.display = 'block';
                 document.getElementById('adult-ages').style.display = 'block';
+                updateProgress(3);
                 return;
             }
         }
@@ -310,6 +311,7 @@ function prevStep(step) {
             // If showing age selection, go back to wedding events
             ageContent.style.display = 'none';
             weddingEvents.style.display = 'block';
+            updateProgress(3);
             return;
         }
     }
@@ -318,16 +320,6 @@ function prevStep(step) {
     document.getElementById('step' + step).style.display = 'none';
     document.getElementById('step' + (step - 1)).style.display = 'block';
     updateProgress(step - 1);
-}
-
-function updateProgress(step) {
-    const progress = ((step - 1) / totalSteps) * 100;
-    document.querySelector('.progress').style.width = progress + '%';
-
-    // Update step indicator text
-    const stepText = step > totalSteps ? totalSteps : step;
-    document.querySelector('.step-indicator').textContent =
-        `Step ${stepText} of ${totalSteps}`;
 }
 
 function validateStep(step) {
@@ -836,9 +828,18 @@ function showModalStep(step) {
 }
 
 
+// Screens shown to the customer: step2–step11 plus the review screen (step 12) = 11.
+// A wedding adds one screen inside step3 ("Which wedding events…" before "Guest ages"), so it has 12.
 function updateProgress(step) {
-    const totalSteps = 12; // Total steps, including Step 11 and the final review
-    const progress = ((step - 1) / (totalSteps - 1)) * 100; // Calculate percentage progress
+    const checked = document.querySelector('input[name="event_type"]:checked');
+    const wedding = !!checked && checked.value === 'wedding';
+    const total = wedding ? 12 : 11;
+    let screen = step - 1;
+    if (wedding) {
+        const ageScreen = document.getElementById('age-content');
+        if (step > 3 || (step === 3 && ageScreen && ageScreen.style.display === 'block')) screen += 1;
+    }
+    const progress = (screen / total) * 100; // Calculate percentage progress
     const progressElement = document.querySelector('.progress');
     const stepIndicatorElement = document.querySelector('.step-indicator');
 
@@ -846,7 +847,7 @@ function updateProgress(step) {
     progressElement.style.width = progress + '%';
 
     // Update the step indicator text
-    stepIndicatorElement.textContent = `Step ${step - 1} of ${totalSteps - 1}`;
+    stepIndicatorElement.textContent = `Step ${screen} of ${total}`;
 }
 
 
@@ -955,6 +956,9 @@ function handleEventTypeChange() {
             childAges.style.display = 'none';
         }
     }
+
+    // The event type is chosen on step 2; a wedding changes the step count
+    updateProgress(2);
 }
 
 // Add event listeners to event type radio buttons

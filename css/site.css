@@ -139,3 +139,13 @@
   line-height: 1.4;
   text-align: right;
 }
+
+/* ---- Forms: keep a field clear of the sticky header when the browser scrolls to it
+   (e.g. "Please fill out this field" on /join-as-dj/ and /contact/) ---- */
+form input,
+form select,
+form textarea,
+form label { scroll-margin-top: 110px; }
+
+/* ---- Footer: separator between the Privacy Policy and Terms of Use links ---- */
+.footer-legal-sep { margin: 0 0.5rem; color: #4b5563; }

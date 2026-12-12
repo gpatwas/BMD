@@ -358,6 +358,7 @@
     mobileMenu.classList.toggle('hidden');
   });
 </script>
+<main id="main-content">
 <!-- Hero Section with Form -->
   <section id="book" class="relative h-screen flex items-center justify-center text-center">
     <img width="1200" height="901" fetchpriority="high" decoding="async" src="https://bookmydjs.in/Images/book-dj-in-bangalore.webp" alt="DJ in Bangalore" class="absolute inset-0 object-cover w-full h-full">
@@ -390,7 +391,7 @@
       <!-- Modal Header -->
       <div class="flex justify-between items-center pb-4 border-b border-pink-700">
         <h3 class="text-xl font-bold text-white tracking-wide">Complete Your Booking</h3>
-        <span class="close cursor-pointer text-pink-300 text-2xl hover:text-pink-400 transition" onclick="handleClose()">&times;</span>
+        <button type="button" class="close cursor-pointer text-pink-300 text-2xl hover:text-pink-400 transition" onclick="handleClose()" aria-label="Close booking form">&times;</button>
       </div>
 
       <!-- Progress Bar -->
@@ -1166,6 +1167,8 @@
   </div>
 </section>
 
+</main>
+
         <!-- Footer -->
         <footer class="bg-gray-900 text-gray-300">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -1255,6 +1258,7 @@
         <!-- Bottom Bar -->
         <div class="mt-12 pt-8 border-t border-gray-800">
           <p class="text-sm text-center">&copy; BookMyDJs (bookmydjs.in). All rights reserved.</p>
+          <p class="text-sm text-center mt-3"><a href="https://bookmydjs.in/privacy-policy/" class="hover:text-pink-400">Privacy Policy</a><span class="footer-legal-sep" aria-hidden="true">·</span><a href="https://bookmydjs.in/terms/" class="hover:text-pink-400">Terms of Use</a></p>
         </div>
       </div>
     </footer>
