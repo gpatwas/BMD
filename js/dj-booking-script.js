@@ -1208,8 +1208,8 @@ const EVENT_PREFILL = {
     'mehendi': { type: 'wedding', wedding: 'pre_wedding' },
     'corporate': { type: 'office' },
     'birthday': { type: 'birthday_adult' },
-    'anniversary': { type: 'other', other: 'Anniversary party' },
-    'house-party': { type: 'other', other: 'House party' }
+    'anniversary': { type: 'anniversary' },
+    'house-party': { type: 'house_party' }
 };
 
 function applyPrefill() {

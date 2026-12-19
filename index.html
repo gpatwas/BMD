@@ -432,6 +432,14 @@
                                     <span>Birthday Party - Child</span>
                                 </label>
                                 <label class="flex items-center space-x-3">
+                                    <input type="radio" name="event_type" value="house_party">
+                                    <span>House party</span>
+                                </label>
+                                <label class="flex items-center space-x-3">
+                                    <input type="radio" name="event_type" value="anniversary">
+                                    <span>Anniversary party</span>
+                                </label>
+                                <label class="flex items-center space-x-3">
                                     <input type="radio" name="event_type" value="cultural">
                                     <span>Cultural festivals</span>
                                 </label>
@@ -495,6 +503,10 @@
                                 <!-- Adult age ranges -->
                                 <div id="adult-ages" class="space-y-3">
                                     <label class="flex items-center space-x-3">
+                                        <input type="checkbox" name="guest_ages[]" value="mixed" class="rounded border-gray-300">
+                                        <span>Mixed ages</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3">
                                         <input type="checkbox" name="guest_ages[]" value="18-29" class="rounded border-gray-300">
                                         <span>18 - 29 years old</span>
                                     </label>
@@ -513,10 +525,6 @@
                                     <label class="flex items-center space-x-3">
                                         <input type="checkbox" name="guest_ages[]" value="60plus" class="rounded border-gray-300">
                                         <span>60 or older</span>
-                                    </label>
-                                    <label class="flex items-center space-x-3">
-                                        <input type="checkbox" name="guest_ages[]" value="mixed" class="rounded border-gray-300">
-                                        <span>Mixed ages</span>
                                     </label>
                                 </div>
 
